@@ -1,0 +1,103 @@
+/* Classical library theme: serif fonts, warm paper, wood accents */
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap');
+
+:root{
+  --lib-forest: #2E7D32; /* main green */
+  --lib-forest-deep: #1B5E20; /* darker */
+  --lib-olive: #388E3C;
+  --lib-paper: #FFF8E1; /* light beige */
+  --lib-wood: #D7CCC8; /* light wood / card background */
+  --lib-accent: #FFECB3; /* pale yellow */
+  --lib-placeholder: #78909C;
+}
+
+/* Base helpers */
+.lib-font-serif{ font-family: 'Libre Baskerville', Georgia, 'Times New Roman', Times, serif; }
+
+/* Button */
+.lib-btn{
+  background: var(--lib-forest);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  font-size: 1rem; /* 16px */
+  font-weight: 700;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+  cursor: pointer;
+  transition: transform .08s ease, background .12s ease, box-shadow .12s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+}
+.lib-btn:hover{ background: var(--lib-forest-deep); }
+.lib-btn:active{ transform: translateY(2px); box-shadow: 0 2px 6px rgba(0,0,0,0.16); }
+.lib-btn:disabled{ opacity: .6; cursor: not-allowed; transform: none; }
+
+/* Input */
+.lib-input-wrapper{ display:flex; flex-direction:column; gap:0.25rem }
+.lib-input{
+  border: 2px solid #4CAF50;
+  border-radius: 6px;
+  background: var(--lib-paper);
+  padding: 0.5rem 0.75rem;
+  font-family: 'Libre Baskerville', Georgia, 'Times New Roman', Times, serif;
+  font-size: 1rem;
+  color: #0b2b16;
+  outline: none;
+  transition: box-shadow .12s ease, border-color .12s ease;
+}
+.lib-input::placeholder{ color: var(--lib-placeholder); font-family: 'Libre Baskerville', Georgia, serif; }
+.lib-input:focus{ border-color: #81C784; box-shadow: 0 0 0 4px rgba(129,199,132,0.12); }
+
+.lib-validation{ color: #b00020; font-size: 0.85rem; }
+
+/* Card */
+.lib-card{
+  background: linear-gradient(180deg,#EFE1D6 0%, var(--lib-wood) 100%);
+  border: 1px solid var(--lib-olive);
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.lib-card:hover{ transform: translateY(-5px); box-shadow: 0 18px 36px rgba(0,0,0,0.14); }
+.lib-card-title{ font-size: 1.25rem; color: var(--lib-forest-deep); margin: 0 0 0.5rem 0; }
+.lib-card-desc{ font-size: 0.875rem; color: #000; }
+
+/* Navbar */
+.lib-navbar{
+  background: var(--lib-forest);
+  background-image: linear-gradient(180deg, rgba(0,0,0,0.04), rgba(255,255,255,0.02));
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+.lib-navbar .nav-link, .lib-navbar a{ font-family: 'Libre Baskerville', Georgia, serif; color: #fff !important; font-size: 1rem; }
+.lib-navbar .nav-link:hover{ text-decoration: underline; text-decoration-color: var(--lib-accent); text-underline-offset: 4px; }
+.lib-navbar .nav-link.active{ border-bottom: 3px solid #81C784; padding-bottom: .25rem; }
+.lib-logo{ font-family: 'Libre Baskerville', Georgia, 'Times New Roman', Times, serif; color: #FFECB3; font-weight:700; letter-spacing:1px; }
+
+/* Modal */
+.lib-modal-overlay{ position: fixed; inset: 0; background: rgba(9,9,9,0.45); display:flex; align-items:center; justify-content:center; z-index:1050; padding: 1rem; }
+.lib-modal{
+  background: var(--lib-paper);
+  border: 2px solid var(--lib-olive);
+  border-radius: 10px;
+  width: 100%;
+  max-width: 720px;
+  padding: 1.25rem;
+  box-shadow: 0 24px 48px rgba(0,0,0,0.24);
+  transform: translateY(-20px);
+  animation: lib-slide-in .34s ease forwards;
+}
+.lib-modal-close{ background: transparent; border: none; color: var(--lib-forest-deep); font-size: 1.25rem; cursor: pointer; }
+.lib-modal-close:hover{ color: #EF5350; }
+
+@keyframes lib-slide-in{ from{ transform: translateY(-30px); opacity: 0 } to{ transform: translateY(0); opacity: 1 } }
+
+/* Responsive tweaks */
+@media (max-width: 768px){
+  .lib-card{ padding: 0.75rem; }
+  .lib-btn{ padding: 0.45rem 0.75rem; }
+}
